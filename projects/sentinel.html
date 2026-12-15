@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immutable File Integrity Monitoring — Microsoft Sentinel, Purview &amp; Quorum · Malek Mrad</title>
+<meta name="description" content="Case study: cloud security engineering project combining Microsoft Purview document classification, Graph-driven integrity metadata, Quorum blockchain evidence anchoring and Microsoft Sentinel monitoring via CEF and Rsyslog.">
+<link rel="canonical" href="./sentinel.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Immutable File Integrity Monitoring — Microsoft Sentinel, Purview &amp; Quorum">
+<meta property="og:description" content="Document monitoring, cryptographic integrity verification and blockchain-anchored security evidence, centralized in Microsoft Sentinel.">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<div data-header></div>
+
+<main id="main">
+
+  <section class="case-hero shell" aria-labelledby="case-title">
+    <div class="grid">
+      <div class="case-title">
+        <p class="mono-label"><span class="idx">04</span> Case study — Cloud Security</p>
+        <h1 id="case-title">Immutable file-integrity monitoring — Sentinel, Purview &amp; <em>Quorum</em></h1>
+        <p class="lede">An enterprise document-monitoring and integrity-verification pipeline built during my cybersecurity engineering internship at RFC, a Microsoft integrator. It combines Microsoft 365 document telemetry, cryptographic proofs anchored in a permissioned blockchain, and centralized security monitoring in Microsoft Sentinel.</p>
+      </div>
+      <aside class="case-facts">
+        <p class="mono-label"><span class="idx">◆</span> Fact sheet</p>
+        <dl>
+          <dt>Context</dt><dd>Cloud &amp; Cybersecurity Engineering Internship, RFC</dd>
+          <dt>Cloud</dt><dd>Azure · Entra ID · Purview · Graph API</dd>
+          <dt>SIEM</dt><dd>Microsoft Sentinel · Rsyslog · CEF</dd>
+          <dt>Blockchain</dt><dd>Quorum · Solidity · Web3.py</dd>
+          <dt>Language</dt><dd>Python</dd>
+          <dt>Status</dt><dd><span class="todo">TODO: project status</span></dd>
+        </dl>
+      </aside>
+    </div>
+    <figure class="shot shot--wide case-shot" data-gallery-root
+            data-src="../assets/images/sentinel/sentinel-architecture.png"
+            data-caption="Azure architecture of the integrity pipeline"
+            data-alt="Azure architecture of the file integrity monitoring pipeline">
+      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-architecture.png — Azure architecture</span></div><span class="shot__phnote todo">pending image</span></div>
+      <figcaption><span>Azure architecture</span><span class="shot__file">sentinel-architecture.png</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="case-body section shell" data-gallery-root>
+    <div class="case-cols">
+      <div class="case-main">
+
+        <h2><span class="no">01</span>Context</h2>
+        <p>Developed during my cybersecurity engineering internship at RFC, a Microsoft integrator. The project targets enterprise scenarios where sensitive documents must be monitored for unauthorized modification and where security teams need tamper-evident evidence trail centralized in their SIEM.</p>
+
+        <h2><span class="no">02</span>The problem being solved</h2>
+        <p>Sensitive SharePoint documents can be altered without a durable, independently verifiable record of their prior state. Traditional file-integrity monitoring lives on endpoints and file servers; cloud document platforms need a different approach: classification-aware monitoring, cryptographic proof storage outside the tenant, and SIEM ingestion so integrity events join the main investigation pipeline.</p>
+
+        <h2><span class="no">03</span>Role &amp; responsibilities</h2>
+        <p>Engineering intern on the cloud security team: I implemented the document-monitoring logic against Microsoft Graph, the hashing and proof-anchoring flow on Quorum, the Solidity contract logic, and the CEF event generation and Rsyslog forwarding into Sentinel.</p>
+
+        <h2><span class="no">04</span>Main engineering work</h2>
+
+        <div class="feature-block">
+          <header><h3>Document monitoring</h3><p class="mono-label">Stage 1</p></header>
+          <ul>
+            <li>Monitor sensitive SharePoint documents.</li>
+            <li>Retrieve classification information through Microsoft Purview.</li>
+            <li>Integrate the Microsoft Graph API for document telemetry.</li>
+            <li>Extract document integrity metadata.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Blockchain integrity verification</h3><p class="mono-label">Stage 2</p></header>
+          <ul>
+            <li>Quorum permissioned blockchain as the evidence store.</li>
+            <li>Solidity smart-contract logic for proof anchoring.</li>
+            <li>Cryptographic integrity proofs anchored on chain.</li>
+            <li>Comparison of stored and current hashes for tamper detection.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>SIEM integration</h3><p class="mono-label">Stage 3</p></header>
+          <ul>
+            <li>Structured CEF security events generated by the pipeline.</li>
+            <li>Log forwarding through Rsyslog.</li>
+            <li>Ingestion into Microsoft Sentinel.</li>
+            <li>Centralized monitoring of security evidence.</li>
+          </ul>
+        </div>
+
+        <h2><span class="no">05</span>Technical architecture</h2>
+        <p>A Python pipeline orchestrated the three stages: Graph queries for monitored documents and their Purview classification, hashing of integrity metadata, Web3.py transactions writing proofs to the Quorum smart contract, and CEF-formatted events shipped via Rsyslog into a Microsoft Sentinel workspace. Azure and Entra ID govern identity across the flow.</p>
+        <div class="arch-notes">
+          <h3>Engineering characteristics</h3>
+          <ul>
+            <li>Evidence stored off-tenant — proofs live on a permissioned ledger, not in the monitored environment.</li>
+            <li>Classification-aware monitoring — sensitivity labels drive which documents are watched.</li>
+            <li>Tamper detection by hash comparison — stored vs. current.</li>
+            <li>Standard CEF event format — SIEM-native investigation workflow.</li>
+          </ul>
+        </div>
+
+        <h2><span class="no">06</span>Screenshot gallery</h2>
+        <p class="note">Screenshots are added by placing the named file in <span class="mono">assets/images/sentinel/</span>. Only sanitized captures — no confidential tenant or infrastructure data.</p>
+
+        <div class="gallery-grid">
+          <figure class="shot" data-src="../assets/images/sentinel/sentinel-purview.png" data-caption="Microsoft Purview classification" data-alt="Microsoft Purview classification screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-purview.png — Microsoft Purview</span></div></div>
+            <figcaption><span>Microsoft Purview</span><span class="shot__file">sentinel-purview.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/sentinel/sentinel-sharepoint.png" data-caption="SharePoint monitoring" data-alt="SharePoint document monitoring screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-sharepoint.png — SharePoint monitoring</span></div></div>
+            <figcaption><span>SharePoint monitoring</span><span class="shot__file">sentinel-sharepoint.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/sentinel/sentinel-integrity.png" data-caption="File integrity verification" data-alt="File integrity verification output">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-integrity.png — integrity verification</span></div></div>
+            <figcaption><span>Integrity verification</span><span class="shot__file">sentinel-integrity.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/sentinel/sentinel-blockchain.png" data-caption="Quorum transactions" data-alt="Quorum blockchain transactions view">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-blockchain.png — Quorum transactions</span></div></div>
+            <figcaption><span>Quorum transactions</span><span class="shot__file">sentinel-blockchain.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/sentinel/sentinel-contract.png" data-caption="Solidity smart contract" data-alt="Solidity smart contract code">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-contract.png — smart contract</span></div></div>
+            <figcaption><span>Smart contract</span><span class="shot__file">sentinel-contract.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/sentinel/sentinel-cef.png" data-caption="CEF events" data-alt="Generated CEF security events">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-cef.png — CEF events</span></div></div>
+            <figcaption><span>CEF events</span><span class="shot__file">sentinel-cef.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/sentinel/sentinel-dashboard.png" data-caption="Sentinel dashboard" data-alt="Microsoft Sentinel dashboard">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-dashboard.png — Sentinel dashboard</span></div></div>
+            <figcaption><span>Sentinel dashboard</span><span class="shot__file">sentinel-dashboard.png</span></figcaption>
+          </figure>
+        </div>
+
+        <h2><span class="no">07</span>Engineering challenges &amp; decisions</h2>
+        <p><b>Evidence outside the monitored estate.</b> A blockchain record of file hashes only adds value if it lives outside the tenant it protects; Quorum as a permissioned network gave immutability without exposing data publicly.</p>
+        <p><b>SIEM-native events.</b> Emitting CEF through Rsyslog meant integrity findings arrive in Sentinel exactly like other log sources, so analysts investigate them in the tooling they already use.</p>
+        <p><b>Classification as the selection signal.</b> Purview labels decided what to watch, tying monitoring scope to the organization's own sensitivity model.</p>
+
+        <h2><span class="no">08</span>Outcome &amp; status</h2>
+        <p><span class="todo">TODO: internship deliverable outcome pending confirmation.</span></p>
+
+      </div>
+
+      <aside class="case-aside">
+        <h3>Technologies</h3>
+        <ul>
+          <li>Microsoft Azure · Entra ID</li>
+          <li>Microsoft Purview · Graph API</li>
+          <li>Microsoft Sentinel · Rsyslog · CEF</li>
+          <li>Quorum · Solidity · Web3.py</li>
+          <li>Python</li>
+        </ul>
+        <h3>Category</h3>
+        <ul><li>Cloud Security &amp; Compliance Engineering</li></ul>
+        <h3>Case navigation</h3>
+        <ul>
+          <li><a href="parto.html">Previous case — Parto.tn</a></li>
+          <li><a href="soc-lab.html">Next case — SOC Lab →</a></li>
+          <li><a href="../index.html#work">All selected work</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="case-nav shell" aria-label="Project navigation">
+    <a href="parto.html"><p class="mono-label">← Previous project</p><strong>PARTO.TN</strong></a>
+    <a href="soc-lab.html"><p class="mono-label">Next project</p><strong>SOC LAB</strong></a>
+  </nav>
+
+</main>
+
+<div data-footer></div>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

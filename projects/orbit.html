@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT ERP — Multi-Entity Enterprise Management Platform · Malek Mrad</title>
+<meta name="description" content="Case study: ORBIT ERP, a centralized multi-company enterprise platform covering double-entry accounting, group cash management, inventory valuation, purchasing, sales and inter-company operations. Built with NestJS, PostgreSQL, Prisma and Next.js 14.">
+<link rel="canonical" href="./orbit.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ORBIT ERP — Multi-Entity Enterprise Management Platform">
+<meta property="og:description" content="Double-entry accounting, group cash, weighted-average inventory and inter-company operations for a three-company industrial group.">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<div data-header></div>
+
+<main id="main">
+
+  <section class="case-hero shell" aria-labelledby="case-title">
+    <div class="grid">
+      <div class="case-title">
+        <p class="mono-label"><span class="idx">01</span> Case study — Enterprise Systems</p>
+        <h1 id="case-title">ORBIT ERP — <em>Multi-Entity</em> Enterprise Management Platform</h1>
+        <p class="lede">A centralized ERP platform designed for an industrial and commercial business group, bringing financial management, accounting, inventory, purchasing, sales and inter-company operations into one system.</p>
+      </div>
+      <aside class="case-facts">
+        <p class="mono-label"><span class="idx">◆</span> Fact sheet</p>
+        <dl>
+          <dt>Role</dt><dd>Lead Systems Architect &amp; Full-Stack Engineer</dd>
+          <dt>Domain</dt><dd>ERP · Accounting · Group Finance</dd>
+          <dt>Frontend</dt><dd>Next.js 14 · React · TanStack Query</dd>
+          <dt>Backend</dt><dd>NestJS · TypeScript</dd>
+          <dt>Data</dt><dd>PostgreSQL · Prisma</dd>
+          <dt>Security</dt><dd>JWT · Argon2 · RBAC</dd>
+          <dt>Status</dt><dd><span class="todo">TODO: current status</span></dd>
+        </dl>
+      </aside>
+    </div>
+    <figure class="shot shot--wide case-shot" data-gallery-root
+            data-src="../assets/images/orbit/orbit-dashboard.png"
+            data-caption="ORBIT ERP — main dashboard"
+            data-alt="ORBIT ERP main dashboard">
+      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-dashboard.png — main dashboard</span></div><span class="shot__phnote todo">pending image</span></div>
+      <figcaption><span>Main dashboard</span><span class="shot__file">orbit-dashboard.png</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="case-body section shell" data-gallery-root>
+    <div class="case-cols">
+      <div class="case-main">
+
+        <h2><span class="no">01</span>Business context</h2>
+        <p>The platform serves three different companies within one industrial and commercial group:</p>
+        <div class="feature-block" style="border-top:0;padding-top:0">
+          <ul>
+            <li><b>Kinda Bois</b> — wooden pallet manufacturing.</li>
+            <li><b>Stora Nova</b> — furniture manufacturing.</li>
+            <li><b>Palox</b> — plastic pallet commercialization and commission operations.</li>
+          </ul>
+        </div>
+        <p class="note">Each entity runs distinct commercial activities but shares group-level finance. Before ORBIT, financial visibility across the group depended on fragmented tools and manual consolidation.</p>
+
+        <h2><span class="no">02</span>The problem being solved</h2>
+        <p>Bring financial management, accounting, inventory, purchasing, sales and inter-company flows under a single authoritative system, with multi-company data isolation and auditable financial records — rather than parallel spreadsheets and disconnected documents.</p>
+
+        <h2><span class="no">03</span>Role &amp; responsibilities</h2>
+        <p>Lead Systems Architect and Full-Stack Engineer: domain modelling of the accounting and stock cores, database architecture, backend services, transactional integrity rules, the React/Next.js application layer, and the authorization model isolating companies and roles.</p>
+
+        <h2><span class="no">04</span>Main capabilities</h2>
+
+        <div class="feature-block">
+          <header><h3>Accounting</h3><p class="mono-label">Module A</p></header>
+          <ul>
+            <li>Double-entry accounting with balanced journal entries.</li>
+            <li>Chart of Accounts management and general ledger.</li>
+            <li>Journal entries and trial balance.</li>
+            <li>Financial reports and cash reconciliation.</li>
+            <li>Financial transaction tracking.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Group cash management</h3><p class="mono-label">Module B</p></header>
+          <ul>
+            <li>Cash accounts and cash inflows/outflows.</li>
+            <li>Inter-company advances and reimbursement tracking.</li>
+            <li>Group-level financial visibility.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Sales &amp; purchasing</h3><p class="mono-label">Module C</p></header>
+          <ul>
+            <li>Quotations and sales orders.</li>
+            <li>Purchase orders and delivery notes.</li>
+            <li>Document generation.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Inventory</h3><p class="mono-label">Module D</p></header>
+          <ul>
+            <li>Product management and stock entries.</li>
+            <li>Stock movements and warehouse management.</li>
+            <li>Weighted-average cost valuation.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Security</h3><p class="mono-label">Module E</p></header>
+          <ul>
+            <li>Role-based access control and company-level authorization.</li>
+            <li>JWT authentication with Argon2 password hashing.</li>
+            <li>Isolated company access across every module.</li>
+          </ul>
+        </div>
+
+        <h2><span class="no">05</span>Technical architecture</h2>
+        <p>A NestJS backend exposing a REST API over PostgreSQL through Prisma, with a Next.js 14 application consuming it via TanStack Query. Financial values use <span class="mono">Decimal(15,2)</span> arithmetic; accounting mutations and stock movements run inside database transactions so ledger and stock state remain consistent.</p>
+        <div class="arch-notes">
+          <h3>Engineering characteristics</h3>
+          <ul>
+            <li>Decimal(15,2) financial arithmetic — no floating-point money.</li>
+            <li>Transactional accounting logic — balanced entries or rollback.</li>
+            <li>Movement-authoritative stock tracking — valuation derived from movements.</li>
+            <li>Multi-company data isolation enforced at authorization level.</li>
+            <li>Auditability as a design constraint, not a report afterwards.</li>
+          </ul>
+        </div>
+
+        <h2><span class="no">06</span>Screenshot gallery</h2>
+        <p class="note">Screenshots are added by placing the named file in <span class="mono">assets/images/orbit/</span>. Slots below describe the expected capture.</p>
+
+        <div class="gallery-grid">
+          <figure class="shot" data-src="../assets/images/orbit/orbit-companies.png" data-caption="Company selection — Kinda Bois · Stora Nova · Palox" data-alt="ORBIT ERP company selection screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-companies.png — company selection</span></div></div>
+            <figcaption><span>Company selection</span><span class="shot__file">orbit-companies.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/orbit/orbit-accounting.png" data-caption="Accounting dashboard" data-alt="ORBIT ERP accounting dashboard">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-accounting.png — accounting dashboard</span></div></div>
+            <figcaption><span>Accounting dashboard</span><span class="shot__file">orbit-accounting.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/orbit/orbit-ledger.png" data-caption="General ledger" data-alt="ORBIT ERP general ledger">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-ledger.png — general ledger</span></div></div>
+            <figcaption><span>General ledger</span><span class="shot__file">orbit-ledger.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/orbit/orbit-cash.png" data-caption="Cash management" data-alt="ORBIT ERP cash management">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-cash.png — cash management</span></div></div>
+            <figcaption><span>Cash management</span><span class="shot__file">orbit-cash.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/orbit/orbit-intercompany.png" data-caption="Inter-company transactions" data-alt="ORBIT ERP inter-company transactions">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-intercompany.png — inter-company transactions</span></div></div>
+            <figcaption><span>Inter-company transactions</span><span class="shot__file">orbit-intercompany.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/orbit/orbit-inventory.png" data-caption="Inventory management" data-alt="ORBIT ERP inventory management">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-inventory.png — inventory management</span></div></div>
+            <figcaption><span>Inventory management</span><span class="shot__file">orbit-inventory.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/orbit/orbit-purchases.png" data-caption="Purchase orders" data-alt="ORBIT ERP purchase orders">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-purchases.png — purchase orders</span></div></div>
+            <figcaption><span>Purchase orders</span><span class="shot__file">orbit-purchases.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/orbit/orbit-sales.png" data-caption="Sales documents" data-alt="ORBIT ERP sales documents">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-sales.png — sales documents</span></div></div>
+            <figcaption><span>Sales documents</span><span class="shot__file">orbit-sales.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/orbit/orbit-pdf.png" data-caption="Generated PDF documents" data-alt="ORBIT ERP generated PDF documents">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-pdf.png — generated PDF documents</span></div></div>
+            <figcaption><span>Generated PDF documents</span><span class="shot__file">orbit-pdf.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/orbit/orbit-architecture.png" data-caption="System architecture" data-alt="ORBIT ERP system architecture diagram">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>orbit-architecture.png — system architecture</span></div></div>
+            <figcaption><span>System architecture</span><span class="shot__file">orbit-architecture.png</span></figcaption>
+          </figure>
+        </div>
+
+        <h2><span class="no">07</span>Engineering challenges &amp; decisions</h2>
+        <p><b>Money as decimals.</b> All financial values are stored and computed as <span class="mono">Decimal(15,2)</span>. Floating point was ruled out from day one for accounting data.</p>
+        <p><b>Movement-authoritative stock.</b> Stock levels are never edited directly; they derive from an append-only movement ledger, which makes the weighted-average valuation reproducible and auditable.</p>
+        <p><b>Inter-company flows as first-class objects.</b> Advances and reimbursements between entities are modelled explicitly, which keeps group cash consolidation truthful.</p>
+        <p><b>Isolation enforced at authorization.</b> Company scoping is applied in the access-control layer so a role cannot leak data across entities by construction.</p>
+
+        <h2><span class="no">08</span>Outcome &amp; status</h2>
+        <p><span class="todo">TODO: deployment status, adoption and measurable outcomes pending confirmation.</span></p>
+
+      </div>
+
+      <aside class="case-aside">
+        <h3>Technologies</h3>
+        <ul>
+          <li>NestJS · TypeScript</li>
+          <li>PostgreSQL · Prisma</li>
+          <li>Next.js 14 · React</li>
+          <li>TanStack Query · Tailwind CSS</li>
+          <li>JWT · Argon2 · RBAC</li>
+        </ul>
+        <h3>Category</h3>
+        <ul><li>Enterprise Resource Planning &amp; Financial Management</li></ul>
+        <h3>Case navigation</h3>
+        <ul>
+          <li><a href="qisma.html">Next case — QISMA ERP →</a></li>
+          <li><a href="../index.html#work">All selected work</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="case-nav shell" aria-label="Project navigation">
+    <a href="../index.html#work"><p class="mono-label">← Back</p><strong>All work</strong></a>
+    <a href="qisma.html"><p class="mono-label">Next project</p><strong>QISMA ERP</strong></a>
+  </nav>
+
+</main>
+
+<div data-footer></div>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Operations Lab — Detection, Monitoring &amp; Threat Intelligence · Malek Mrad</title>
+<meta name="description" content="Case study: security operations laboratory with endpoint monitoring through Wazuh and Sysmon, log processing in Logstash, threat-intelligence enrichment with MISP and case workflows in TheHive.">
+<link rel="canonical" href="./soc-lab.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Security Operations Lab — Detection, Monitoring &amp; Threat Intelligence">
+<meta property="og:description" content="Endpoint telemetry, log pipelines, threat-intelligence enrichment and alert investigation workflows.">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<div data-header></div>
+
+<main id="main">
+
+  <section class="case-hero shell" aria-labelledby="case-title">
+    <div class="grid">
+      <div class="case-title">
+        <p class="mono-label"><span class="idx">05</span> Case study — Security Operations</p>
+        <h1 id="case-title">Security operations lab — detection, monitoring &amp; <em>threat intelligence</em></h1>
+        <p class="lede">A security-monitoring laboratory built during my SOC internship at DefensyLab: endpoint telemetry with Wazuh and Sysmon, log processing with Logstash, threat-intelligence enrichment through MISP, and alert investigation with TheHive.</p>
+      </div>
+      <aside class="case-facts">
+        <p class="mono-label"><span class="idx">◆</span> Fact sheet</p>
+        <dl>
+          <dt>Context</dt><dd>SOC Internship — DefensyLab</dd>
+          <dt>Endpoints</dt><dd>Wazuh · Sysmon</dd>
+          <dt>Pipeline</dt><dd>Logstash</dd>
+          <dt>Threat intel</dt><dd>MISP</dd>
+          <dt>Case mgmt</dt><dd>TheHive</dd>
+          <dt>Status</dt><dd><span class="todo">TODO: lab status</span></dd>
+        </dl>
+      </aside>
+    </div>
+    <figure class="shot shot--wide case-shot" data-gallery-root
+            data-src="../assets/images/soc-lab/soc-dashboard.png"
+            data-caption="SOC monitoring dashboard"
+            data-alt="SOC monitoring dashboard">
+      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>soc-dashboard.png — SOC dashboard</span></div><span class="shot__phnote todo">pending image</span></div>
+      <figcaption><span>SOC dashboard</span><span class="shot__file">soc-dashboard.png</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="case-body section shell" data-gallery-root>
+    <div class="case-cols">
+      <div class="case-main">
+
+        <h2><span class="no">01</span>Context</h2>
+        <p>During my SOC internship at DefensyLab I worked inside a security operations laboratory covering the full monitoring chain: endpoint agents, log transport and processing, alert generation, threat-intelligence enrichment and case-driven investigation.</p>
+
+        <h2><span class="no">02</span>The problem being solved</h2>
+        <p>Detection engineering requires working infrastructure before it requires detection rules: telemetry must actually flow from endpoints into a SIEM, alerts must be enriched with threat intelligence, and investigations must be trackable as cases rather than informal chat threads.</p>
+
+        <h2><span class="no">03</span>Role &amp; responsibilities</h2>
+        <p>SOC intern: deployed and administered the monitoring stack, processed endpoint telemetry, investigated security alerts and worked detection and enrichment workflows across the tool chain.</p>
+
+        <h2><span class="no">04</span>Main engineering work</h2>
+
+        <div class="feature-block">
+          <header><h3>Endpoint monitoring &amp; telemetry</h3><p class="mono-label">Stage 1</p></header>
+          <ul>
+            <li>Wazuh for endpoint security monitoring and alerting.</li>
+            <li>Sysmon for deep Windows process and event telemetry.</li>
+            <li>Security event collection across the lab estate.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Log processing</h3><p class="mono-label">Stage 2</p></header>
+          <ul>
+            <li>Logstash pipeline processing and normalization of collected events.</li>
+            <li>Routing structured events towards monitoring and storage.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Threat intelligence</h3><p class="mono-label">Stage 3</p></header>
+          <ul>
+            <li>MISP integration for threat-intelligence enrichment of observables.</li>
+            <li>Correlation of alerts with known indicators.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Investigation workflows</h3><p class="mono-label">Stage 4</p></header>
+          <ul>
+            <li>TheHive for alert triage and case management.</li>
+            <li>Security alert investigation and detection workflows.</li>
+          </ul>
+        </div>
+
+        <h2><span class="no">05</span>Technical architecture</h2>
+        <p>Endpoints run Wazuh agents plus Sysmon for granular event telemetry. Collected events flow into a Logstash processing layer for normalization and routing, with Wazuh producing alerts from rules. MISP provides threat-intelligence context for observables encountered during investigation, and TheHive structures alerts into trackable cases with tasks and observable enrichment.</p>
+        <div class="arch-notes">
+          <h3>Engineering characteristics</h3>
+          <ul>
+            <li>Telemetry-first design — detection rules operate on flowing, normalized events.</li>
+            <li>Enrichment before verdicts — indicators are checked against MISP intelligence.</li>
+            <li>Case-driven investigation — alerts escalate into TheHive cases, not chats.</li>
+          </ul>
+        </div>
+
+        <h2><span class="no">06</span>Screenshot gallery</h2>
+        <p class="note">Screenshots are added by placing the named file in <span class="mono">assets/images/soc-lab/</span>. Sanitized captures only.</p>
+
+        <div class="gallery-grid">
+          <figure class="shot" data-src="../assets/images/soc-lab/soc-alerts.png" data-caption="Wazuh alerts" data-alt="Wazuh alerts view">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>soc-alerts.png — Wazuh alerts</span></div></div>
+            <figcaption><span>Wazuh alerts</span><span class="shot__file">soc-alerts.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/soc-lab/soc-sysmon.png" data-caption="Sysmon events" data-alt="Sysmon event telemetry view">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>soc-sysmon.png — Sysmon events</span></div></div>
+            <figcaption><span>Sysmon events</span><span class="shot__file">soc-sysmon.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/soc-lab/soc-logstash.png" data-caption="Logstash log processing" data-alt="Logstash processing pipeline view">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>soc-logstash.png — log processing</span></div></div>
+            <figcaption><span>Log processing</span><span class="shot__file">soc-logstash.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/soc-lab/soc-misp.png" data-caption="MISP threat intelligence" data-alt="MISP threat intelligence platform view">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>soc-misp.png — MISP</span></div></div>
+            <figcaption><span>MISP</span><span class="shot__file">soc-misp.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/soc-lab/soc-thehive.png" data-caption="TheHive case management" data-alt="TheHive case management view">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>soc-thehive.png — TheHive</span></div></div>
+            <figcaption><span>TheHive</span><span class="shot__file">soc-thehive.png</span></figcaption>
+          </figure>
+        </div>
+
+        <h2><span class class="no">07</span>Engineering challenges &amp; decisions</h2>
+        <p><b>Normalization before detection.</b> Rules only became reliable once Logstash delivered consistent structure from heterogeneous endpoint events; investing in the pipeline paid off in alert quality.</p>
+        <p><b>Intelligence at point of triage.</b> Enriching observables with MISP during investigation shortened verdict time on repetitive indicator checks.</p>
+        <p><b>Cases as the unit of work.</b> TheHive made investigation state durable and reviewable — the difference between operating a SOC and merely watching dashboards.</p>
+
+        <h2><span class="no">08</span>Outcome &amp; status</h2>
+        <p><span class="todo">TODO: internship outcomes pending confirmation.</span></p>
+
+      </div>
+
+      <aside class="case-aside">
+        <h3>Technologies</h3>
+        <ul>
+          <li>Wazuh · Sysmon</li>
+          <li>Logstash</li>
+          <li>MISP</li>
+          <li>TheHive</li>
+        </ul>
+        <h3>Category</h3>
+        <ul><li>Security Monitoring &amp; Detection Engineering</li></ul>
+        <h3>Case navigation</h3>
+        <ul>
+          <li><a href="sentinel.html">Previous case — Sentinel + Blockchain</a></li>
+          <li><a href="../index.html#work">All selected work</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="case-nav shell" aria-label="Project navigation">
+    <a href="sentinel.html"><p class="mono-label">← Previous project</p><strong>SENTINEL + BLOCKCHAIN</strong></a>
+    <a href="../index.html#work"><p class="mono-label">Back to</p><strong>All work</strong></a>
+  </nav>
+
+</main>
+
+<div data-footer></div>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

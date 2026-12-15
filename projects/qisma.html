@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QISMA ERP — Fishing Operations &amp; Financial Settlement Platform · Malek Mrad</title>
+<meta name="description" content="Case study: QISMA ERP, a multi-tenant platform for commercial fishing operators in Téboulba, Tunisia — vessel and crew management, attendance, advances, and full-moon profit-sharing settlement engine. NestJS, PostgreSQL, Prisma, Ubuntu, Nginx, PM2.">
+<link rel="canonical" href="./qisma.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QISMA ERP — Fishing Operations &amp; Financial Settlement Platform">
+<meta property="og:description" content="Digitizing fishing operations and financial settlement cycles for commercial fishing operators.">
+<link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<div data-header></div>
+
+<main id="main">
+
+  <section class="case-hero shell" aria-labelledby="case-title">
+    <div class="grid">
+      <div class="case-title">
+        <p class="mono-label"><span class="idx">02</span> Case study — Domain Platforms</p>
+        <h1 id="case-title">QISMA ERP — Fishing operations &amp; <em>financial settlement</em></h1>
+        <p class="lede">A multi-tenant business management platform developed for commercial fishing operators in Téboulba, Tunisia. The system digitizes fishing operations and financial processes that would otherwise depend on manual calculations and paperwork.</p>
+      </div>
+      <aside class="case-facts">
+        <p class="mono-label"><span class="idx">◆</span> Fact sheet</p>
+        <dl>
+          <dt>Role</dt><dd>Creator &amp; Lead Full-Stack Engineer</dd>
+          <dt>Domain</dt><dd>Fishing operations · Settlement finance</dd>
+          <dt>Backend</dt><dd>NestJS · TypeScript</dd>
+          <dt>Data</dt><dd>PostgreSQL · Prisma</dd>
+          <dt>Deployment</dt><dd>Ubuntu · Nginx · PM2</dd>
+          <dt>Locales</dt><dd>French · Arabic</dd>
+          <dt>Status</dt><dd><span class="todo">TODO: production status</span></dd>
+        </dl>
+      </aside>
+    </div>
+    <figure class="shot shot--wide case-shot" data-gallery-root
+            data-src="../assets/images/qisma/qisma-dashboard.png"
+            data-caption="QISMA ERP — main dashboard"
+            data-alt="QISMA ERP main dashboard">
+      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-dashboard.png — main dashboard</span></div><span class="shot__phnote todo">pending image</span></div>
+      <figcaption><span>Main dashboard</span><span class="shot__file">qisma-dashboard.png</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="case-body section shell" data-gallery-root>
+    <div class="case-cols">
+      <div class="case-main">
+
+        <h2><span class="no">01</span>Business context</h2>
+        <p>Commercial fishing operators in Téboulba run cycles of vessel expeditions, crew participation, shared revenues and operational expenses. Settling who is owed what — investors and fishermen — historically relied on manual calculation sheets and paperwork.</p>
+
+        <h2><span class="no">02</span>The problem being solved</h2>
+        <p>Digitize the entire operational-to-financial chain: companies, vessels, crews, attendance, advances, revenues and expenses — converging on a settlement engine that computes full-moon profit distribution according to configurable business rules, with printable statements.</p>
+
+        <h2><span class="no">03</span>Role &amp; responsibilities</h2>
+        <p>Creator and Lead Full-Stack Engineer: I conceived the platform, modelled the settlement domain, built the backend services and interfaces, and deployed and administered the production Linux environment.</p>
+
+        <h2><span class="no">04</span>Main capabilities</h2>
+
+        <div class="feature-block">
+          <header><h3>Company &amp; vessel management</h3><p class="mono-label">Module A</p></header>
+          <ul>
+            <li>Company administration and user management.</li>
+            <li>Fishing vessel management and operational organization.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Financial management</h3><p class="mono-label">Module B</p></header>
+          <ul>
+            <li>Revenue recording and operational expenses.</li>
+            <li>Cash advances and financial tracking.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Crew management</h3><p class="mono-label">Module C</p></header>
+          <ul>
+            <li>Crew registration.</li>
+            <li>Attendance and absence management.</li>
+            <li>Participation calculations.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Settlement engine</h3><p class="mono-label">Module D — core</p></header>
+          <ul>
+            <li>Full-moon settlement cycles.</li>
+            <li>Revenue and expense reconciliation.</li>
+            <li>Investor and fisherman profit-sharing with configurable distribution percentages.</li>
+            <li>Advance deductions and historical coefficient management.</li>
+            <li>Settlement finalization.</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <header><h3>Financial reporting</h3><p class="mono-label">Module E</p></header>
+          <ul>
+            <li>Printable financial statements and PDF generation.</li>
+            <li>French and Arabic interfaces.</li>
+          </ul>
+        </div>
+
+        <h2><span class="no">05</span>Technical architecture</h2>
+        <p>A NestJS and TypeScript service layer over PostgreSQL via Prisma, deployed on Ubuntu behind Nginx with PM2 process supervision. The settlement engine treats coefficients as time-bounded configuration rather than constants.</p>
+        <div class="arch-notes">
+          <h3>Engineering characteristics</h3>
+          <ul>
+            <li>Historical coefficient validity intervals — rules dated, not overwritten.</li>
+            <li>Non-overlapping effective-date periods enforced on write.</li>
+            <li>Consistent finalized settlement records — immutable once finalized.</li>
+            <li>Multi-tenant architecture isolating operator data.</li>
+            <li>Financial calculations driven by configurable business rules.</li>
+          </ul>
+        </div>
+
+        <h2><span class="no">06</span>Screenshot gallery</h2>
+        <p class="note">Screenshots are added by placing the named file in <span class="mono">assets/images/qisma/</span>.</p>
+
+        <div class="gallery-grid">
+          <figure class="shot" data-src="../assets/images/qisma/qisma-companies.png" data-caption="Company management" data-alt="QISMA company management screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-companies.png — company management</span></div></div>
+            <figcaption><span>Company management</span><span class="shot__file">qisma-companies.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/qisma/qisma-vessels.png" data-caption="Vessel management" data-alt="QISMA vessel management screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-vessels.png — vessel management</span></div></div>
+            <figcaption><span>Vessel management</span><span class="shot__file">qisma-vessels.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/qisma/qisma-finances.png" data-caption="Revenue and expenses" data-alt="QISMA revenue and expenses screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-finances.png — revenue &amp; expenses</span></div></div>
+            <figcaption><span>Revenue &amp; expenses</span><span class="shot__file">qisma-finances.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/qisma/qisma-crew.png" data-caption="Crew management" data-alt="QISMA crew management screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-crew.png — crew management</span></div></div>
+            <figcaption><span>Crew management</span><span class="shot__file">qisma-crew.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/qisma/qisma-attendance.png" data-caption="Attendance" data-alt="QISMA attendance screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-attendance.png — attendance</span></div></div>
+            <figcaption><span>Attendance</span><span class="shot__file">qisma-attendance.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/qisma/qisma-advances.png" data-caption="Cash advances" data-alt="QISMA cash advances screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-advances.png — cash advances</span></div></div>
+            <figcaption><span>Cash advances</span><span class="shot__file">qisma-advances.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/qisma/qisma-settlement.png" data-caption="Settlement overview" data-alt="QISMA settlement overview screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-settlement.png — settlement overview</span></div></div>
+            <figcaption><span>Settlement overview</span><span class="shot__file">qisma-settlement.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/qisma/qisma-distribution.png" data-caption="Profit distribution" data-alt="QISMA profit distribution screen">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-distribution.png — profit distribution</span></div></div>
+            <figcaption><span>Profit distribution</span><span class="shot__file">qisma-distribution.png</span></figcaption>
+          </figure>
+          <figure class="shot" data-src="../assets/images/qisma/qisma-reports.png" data-caption="Financial PDF reports" data-alt="QISMA generated financial PDF reports">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-reports.png — financial PDF reports</span></div></div>
+            <figcaption><span>Financial PDF reports</span><span class="shot__file">qisma-reports.png</span></figcaption>
+          </figure>
+          <figure class="shot shot--portrait shot--narrow" data-src="../assets/images/qisma/qisma-mobile.png" data-caption="Mobile interface" data-alt="QISMA mobile interface">
+            <div class="shot__frame"><div class="shot__hit" aria-disabled="true"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>qisma-mobile.png — mobile interface</span></div></div>
+            <figcaption><span>Mobile interface</span><span class="shot__file">qisma-mobile.png</span></figcaption>
+          </figure>
+        </div>
+
+        <h2><span class="no">07</span>Engineering challenges &amp; decisions</h2>
+        <p><b>Time as configuration.</b> Distribution coefficients change over negotiations and seasons. Rather than mutating values, coefficients are stored with validity intervals; settlements resolve the coefficient that was in force for their period, and overlapping effective dates are rejected at write time.</p>
+        <p><b>Finalization as a boundary.</b> A finalized settlement becomes a fixed financial record; corrections require a new cycle rather than editing history, keeping the ledger trustworthy for distribution disputes.</p>
+        <p><b>Ownership of production.</b> Deployed on Ubuntu with Nginx in front and PM2 supervising the Node services, including updates and environment administration.</p>
+
+        <h2><span class="no">08</span>Outcome &amp; status</h2>
+        <p><span class="todo">TODO: production adoption and measurable outcomes pending confirmation.</span></p>
+
+      </div>
+
+      <aside class="case-aside">
+        <h3>Technologies</h3>
+        <ul>
+          <li>NestJS · TypeScript</li>
+          <li>PostgreSQL · Prisma</li>
+          <li>Linux · Ubuntu</li>
+          <li>Nginx · PM2</li>
+        </ul>
+        <h3>Category</h3>
+        <ul><li>Fishing Operations &amp; Financial Settlement Platform</li></ul>
+        <h3>Case navigation</h3>
+        <ul>
+          <li><a href="orbit.html">Previous case — ORBIT ERP</a></li>
+          <li><a href="parto.html">Next case — Parto.tn →</a></li>
+          <li><a href="../index.html#work">All selected work</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="case-nav shell" aria-label="Project navigation">
+    <a href="orbit.html"><p class="mono-label">← Previous project</p><strong>ORBIT ERP</strong></a>
+    <a href="parto.html"><p class="mono-label">Next project</p><strong>PARTO.TN</strong></a>
+  </nav>
+
+</main>
+
+<div data-footer></div>
+<script src="../assets/js/layout.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
