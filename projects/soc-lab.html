@@ -12,7 +12,7 @@
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body data-root="../">
@@ -36,7 +36,7 @@
           <dt>Pipeline</dt><dd>Logstash</dd>
           <dt>Threat intel</dt><dd>MISP</dd>
           <dt>Case mgmt</dt><dd>TheHive</dd>
-          <dt>Status</dt><dd>Completed internship laboratory — operational stack</dd>
+          <dt>Status</dt><dd>Completed — operational lab stack</dd>
         </dl>
       </aside>
     </div>
@@ -44,7 +44,7 @@
             data-src="../assets/images/soc-lab/soc-dashboard.png"
             data-caption="SOC monitoring dashboard"
             data-alt="SOC monitoring dashboard">
-      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>soc-dashboard.png — SOC dashboard</span></div><span class="shot__phnote todo">pending image</span></div>
+      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>soc-dashboard.png — SOC dashboard</span></div></div>
       <figcaption><span>SOC dashboard</span><span class="shot__file">soc-dashboard.png</span></figcaption>
     </figure>
   </section>
@@ -109,7 +109,6 @@
         </div>
 
         <h2><span class="no">06</span>Screenshot gallery</h2>
-        <p class="note">Screenshots are added by placing the named file in <span class="mono">assets/images/soc-lab/</span>. Sanitized captures only.</p>
 
         <div class="gallery-grid">
           <figure class="shot" data-src="../assets/images/soc-lab/soc-alerts.png" data-caption="Wazuh alerts" data-alt="Wazuh alerts view">
@@ -134,7 +133,7 @@
           </figure>
         </div>
 
-        <h2><span class class="no">07</span>Engineering challenges &amp; decisions</h2>
+        <h2><span class="no">07</span>Engineering challenges &amp; decisions</h2>
         <p><b>Normalization before detection.</b> Rules only became reliable once Logstash delivered consistent structure from heterogeneous endpoint events; investing in the pipeline paid off in alert quality.</p>
         <p><b>Intelligence at point of triage.</b> Enriching observables with MISP during investigation shortened verdict time on repetitive indicator checks.</p>
         <p><b>Cases as the unit of work.</b> TheHive made investigation state durable and reviewable — the difference between operating a SOC and merely watching dashboards.</p>

@@ -12,7 +12,7 @@
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body data-root="../">
@@ -36,7 +36,7 @@
           <dt>SIEM</dt><dd>Microsoft Sentinel · Rsyslog · CEF</dd>
           <dt>Blockchain</dt><dd>Quorum · Solidity · Web3.py</dd>
           <dt>Language</dt><dd>Python</dd>
-          <dt>Status</dt><dd>Delivered as internship work — hybrid integrity pipeline</dd>
+          <dt>Status</dt><dd>Delivered — internship engineering work</dd>
         </dl>
       </aside>
     </div>
@@ -44,7 +44,7 @@
             data-src="../assets/images/sentinel/sentinel-architecture.png"
             data-caption="Azure architecture of the integrity pipeline"
             data-alt="Azure architecture of the file integrity monitoring pipeline">
-      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-architecture.png — Azure architecture</span></div><span class="shot__phnote todo">pending image</span></div>
+      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>sentinel-architecture.png — Azure architecture</span></div></div>
       <figcaption><span>Azure architecture</span><span class="shot__file">sentinel-architecture.png</span></figcaption>
     </figure>
   </section>
@@ -54,7 +54,7 @@
       <div class="case-main">
 
         <h2><span class="no">01</span>Context</h2>
-        <p>Developed during my cybersecurity engineering internship at RFC, a Microsoft integrator. The project targets enterprise scenarios where sensitive documents must be monitored for unauthorized modification and where security teams need tamper-evident evidence trail centralized in their SIEM.</p>
+        <p>Developed during my cybersecurity engineering internship at RFC, a Microsoft integrator. The project targets enterprise scenarios where sensitive documents must be monitored for unauthorized modification and where security teams need a tamper-evident evidence trail centralized in their SIEM.</p>
 
         <h2><span class="no">02</span>The problem being solved</h2>
         <p>Sensitive SharePoint documents can be altered without a durable, independently verifiable record of their prior state. Traditional file-integrity monitoring lives on endpoints and file servers; cloud document platforms need a different approach: classification-aware monitoring, cryptographic proof storage outside the tenant, and SIEM ingestion so integrity events join the main investigation pipeline.</p>
@@ -107,7 +107,6 @@
         </div>
 
         <h2><span class="no">06</span>Screenshot gallery</h2>
-        <p class="note">Screenshots are added by placing the named file in <span class="mono">assets/images/sentinel/</span>. Only sanitized captures — no confidential tenant or infrastructure data.</p>
 
         <div class="gallery-grid">
           <figure class="shot" data-src="../assets/images/sentinel/sentinel-purview.png" data-caption="Microsoft Purview classification" data-alt="Microsoft Purview classification screen">
@@ -146,7 +145,7 @@
         <p><b>Classification as the selection signal.</b> Purview labels decided what to watch, tying monitoring scope to the organization's own sensitivity model.</p>
 
         <h2><span class="no">08</span>Outcome &amp; status</h2>
-        <p>Delivered as internship work. The distinguishing piece is the integrity pipeline itself: a hybrid design that anchors cryptographic proofs for both locally sourced files and Microsoft 365 documents — scoped by Purview sensitivity labels — on a permissioned Quorum ledger, with verification events alerting in Microsoft Sentinel through CEF. As far as public commercial offerings go, this combination is genuinely rare: the constituent pieces exist separately (vendors anchoring SharePoint file hashes on blockchain without SIEM alerting; blockchain-backed immutable log archiving beside Sentinel; and Microsoft's native Purview-to-Sentinel log streaming, which relies on centrally managed audit logs rather than an independent ledger), but no publicly documented product or vendor solution unifies all four layers — document monitoring, label-scoped hashing, permissioned-ledger proof anchoring and real-time SIEM alerting — into one active monitoring workflow. Private internal builds may exist unpublished; I claim distinctiveness on the public record, not absolute uniqueness.</p>
+        <p>Delivered as internship work. The pipeline anchors cryptographic proofs for local files and Microsoft 365 documents — scoped by Purview sensitivity labels — on a permissioned Quorum ledger, and raises verification events in Microsoft Sentinel via CEF. The separate pieces exist commercially: vendors anchoring SharePoint hashes on blockchain, immutable log archiving beside Sentinel, and Microsoft's native Purview-to-Sentinel log streaming. A single publicly documented product combining all four layers — document monitoring, label-scoped hashing, permissioned-ledger anchoring, real-time SIEM alerting — I could not find one.</p>
 
       </div>
 

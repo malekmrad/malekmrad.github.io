@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PARTO.TN — Automotive Spare Parts E-commerce Platform · Malek Mrad</title>
-<meta name="description" content="Case study: Parto.tn, a live automotive spare-parts e-commerce storefront with vehicle-aware catalogue browsing (brand / model / year), product pages and order workflow. Verified features documented only.">
+<meta name="description" content="Case study: Parto.tn, a live automotive spare-parts e-commerce storefront with vehicle-aware catalogue browsing (brand / model / year), product pages and order workflow. Built end to end with React, Vite, Node.js, PostgreSQL, Nginx and PM2.">
 <link rel="canonical" href="./parto.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="PARTO.TN — Automotive Spare Parts E-commerce Platform">
@@ -12,7 +12,7 @@
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body data-root="../">
@@ -33,8 +33,10 @@
         <dl>
           <dt>Website</dt><dd><a href="https://parto.tn/" rel="noopener">parto.tn ↗</a></dd>
           <dt>Domain</dt><dd>Automotive parts e-commerce</dd>
-          <dt>Locale</dt><dd>French storefront</dd>
           <dt>Role</dt><dd>Full-stack — built frontend &amp; backend</dd>
+          <dt>Frontend</dt><dd>React · Vite</dd>
+          <dt>Backend</dt><dd>Node.js 22 · server.js</dd>
+          <dt>Data</dt><dd>PostgreSQL · auto_parts_shop</dd>
           <dt>Status</dt><dd>Live in production</dd>
         </dl>
       </aside>
@@ -43,7 +45,7 @@
             data-src="../assets/images/parto/parto-homepage.png"
             data-caption="Parto.tn — storefront homepage"
             data-alt="Parto.tn storefront homepage">
-      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>parto-homepage.png — storefront homepage</span></div><span class="shot__phnote todo">pending image</span></div>
+      <div class="shot__frame"><div class="shot__hit" aria-disabled="true" aria-label="Open screenshot"></div><div class="shot__ph"><b>PENDING SCREENSHOT</b><span>parto-homepage.png — storefront homepage</span></div></div>
       <figcaption><span>Storefront homepage</span><span class="shot__file">parto-homepage.png</span></figcaption>
     </figure>
   </section>
@@ -60,8 +62,9 @@
 
         <h2><span class="no">03</span>Role &amp; responsibilities</h2>
         <p>I built the platform end to end — frontend and backend. My responsibilities cover the React storefront built with Vite, the Node.js backend services, the PostgreSQL database, and the production deployment behind Nginx and PM2 with domain and HTTPS configuration.</p>
+
         <h2><span class="no">04</span>Storefront capabilities</h2>
-        <div class="feature-block" style="border-top:0;padding-top:0">
+        <div class="feature-block">
           <ul>
             <li>Online storefront with a French-language interface.</li>
             <li>Automotive parts discovery by vehicle: brand, model and year selection, plus VIN- and manual-reference lookups.</li>
@@ -87,7 +90,6 @@
         </div>
 
         <h2><span class="no">06</span>Screenshot gallery</h2>
-        <p class="note">Screenshots are added by placing the named file in <span class="mono">assets/images/parto/</span>. Captures should come from the live site.</p>
 
         <div class="gallery-grid">
           <figure class="shot" data-src="../assets/images/parto/parto-catalogue.png" data-caption="Product catalogue" data-alt="Parto.tn product catalogue page">
@@ -123,7 +125,7 @@
         <h2><span class="no">07</span>Visit the storefront</h2>
         <p>The project is live: <a href="https://parto.tn/" rel="noopener">parto.tn</a>. Screenshots above are captured from the production storefront.</p>
 
-        <h2><span class="no">06</span>Outcome &amp; status</h2>
+        <h2><span class="no">08</span>Outcome &amp; status</h2>
         <p>Live in production at <a href="https://parto.tn/" rel="noopener">parto.tn</a>. Built and operated end to end by me — React/Vite storefront, Node.js backend over PostgreSQL, deployed on Linux with Nginx reverse proxy and PM2 process management.</p>
 
       </div>
@@ -136,15 +138,6 @@
           <li>PostgreSQL — auto_parts_shop</li>
           <li>Nginx · PM2 (parto-backend)</li>
           <li>Production — parto.tn</li>
-        </ul>
-        <h3>External link</h3>
-        <ul><li><a href="https://parto.tn/" rel="noopener">parto.tn ↗</a></li></ul>
-        <h3>Verified storefront capabilities</h3>
-        <ul>
-          <li>Vehicle-aware parts discovery</li>
-          <li>Catalogue · categories · constructors</li>
-          <li>Product pages · cart · orders</li>
-          <li>Order confirmation by phone / WhatsApp</li>
         </ul>
         <h3>Role &amp; contribution</h3>
         <ul><li>Built end to end — frontend &amp; backend</li></ul>

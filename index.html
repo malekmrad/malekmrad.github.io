@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-root="">
@@ -23,21 +23,19 @@
 
 <main id="main">
 
-  <!-- A / B — HERO -->
+  <!-- HERO -->
   <section class="hero shell" aria-labelledby="hero-title">
     <div class="grid">
       <div class="hero-kicker">
-        <p class="mono-label"><span class="idx">01</span> Portfolio — Engineering</p>
-        <h1 id="hero-title">I build systems that solve <em>real business</em> problems.</h1>
-        <p class="lede">I'm Malek Mrad, a Computer Science and Cybersecurity Engineer focused on building reliable enterprise applications, financial systems and secure digital infrastructure.</p>
-        <div class="hero-actions">
-          <a class="btn btn--solid" href="#work">Explore selected work</a>
+        <p class="status-pill" data-hero style="--d:0ms"><span class="status-dot" aria-hidden="true"></span>ZAB degree comparability verified · Open to EU roles</p>
+        <h1 id="hero-title" data-hero style="--d:80ms">I build systems that solve <em>real business</em> problems.</h1>
+        <p class="lede" data-hero style="--d:160ms">I'm Malek Mrad, a Computer Science and Cybersecurity Engineer focused on building reliable enterprise applications, financial systems and secure digital infrastructure.</p>
+        <div class="hero-actions" data-hero style="--d:240ms">
+          <a class="btn btn--solid" href="#work">Explore work</a>
           <a class="btn btn--ghost" href="assets/docs/cv-malek-mrad.pdf" download>Download CV</a>
-          <a class="btn btn--quiet" href="https://github.com/malekmrad" rel="me noopener">GitHub ↗</a>
-          <a class="btn btn--quiet" href="https://linkedin.com/in/malekmrad" rel="me noopener">LinkedIn ↗</a>
         </div>
       </div>
-      <aside class="hero-meta" aria-label="Profile summary">
+      <aside class="hero-meta" aria-label="Profile summary" data-hero style="--d:320ms">
         <p class="mono-label"><span class="idx">◆</span> At a glance</p>
         <dl>
           <dt>Discipline</dt><dd>CS &amp; Cybersecurity Eng. (BAC+5)</dd>
@@ -48,12 +46,12 @@
         </dl>
       </aside>
     </div>
-    <p class="hero-scroll">SCROLL — SELECTED WORK ↓</p>
+    <p class="hero-scroll" data-hero style="--d:400ms">SCROLL — SELECTED WORK ↓</p>
   </section>
 
-  <!-- C — SELECTED PROJECTS -->
+  <!-- SELECTED PROJECTS -->
   <section class="section shell" id="work" aria-labelledby="work-title">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div>
         <p class="mono-label"><span class="idx">02</span> Selected work</p>
         <h2 id="work-title">Systems I have engineered</h2>
@@ -63,70 +61,75 @@
 
     <div class="work-list">
 
-      <article class="work-row" data-reveal>
-        <p class="work-num">01</p>
+      <article class="work-row reveal">
         <div class="work-body">
+          <p class="work-num">01</p>
           <p class="work-cat">Enterprise Resource Planning · Financial Management</p>
           <h3 class="work-title">ORBIT ERP</h3>
           <p class="work-desc">A centralized multi-entity ERP for an industrial and commercial group — double-entry accounting, group cash, inventory valuation and inter-company operations in one system.</p>
-          <p class="work-tech"><b>Stack</b> — NestJS · PostgreSQL · Prisma · Next.js 14 · TanStack Query · <b>Status</b> — on-premise pilot at prospective client</p>
-          <a class="work-view" href="projects/orbit.html">View case study →</a>
+          <p class="work-status work-status--pilot">Pilot · on-premise at prospective client</p>
+          <div class="work-tags"><span>NestJS</span><span>PostgreSQL</span><span>Prisma</span><span>Next.js 14</span><span>TanStack Query</span></div>
+          <a class="work-view" href="projects/orbit.html">View case study <span aria-hidden="true">→</span></a>
         </div>
         <a class="work-visual" href="projects/orbit.html" aria-label="ORBIT ERP case study">
           <img src="assets/images/orbit/orbit-dashboard.png" alt="ORBIT ERP main dashboard" loading="lazy" data-slot="assets/images/orbit/orbit-dashboard.png">
         </a>
       </article>
 
-      <article class="work-row work-row--tall" data-reveal>
-        <p class="work-num">02</p>
+      <article class="work-row work-row--flip reveal">
         <div class="work-body">
+          <p class="work-num">02</p>
           <p class="work-cat">Fishing Operations · Financial Settlement</p>
           <h3 class="work-title">QISMA ERP</h3>
           <p class="work-desc">A multi-tenant platform for commercial fishing operators in Téboulba, digitizing vessel operations, crew attendance and full-moon profit-sharing settlements end to end.</p>
-          <p class="work-tech"><b>Stack</b> — NestJS · PostgreSQL · Prisma · Ubuntu · Nginx · PM2 · <b>Status</b> — in production, two vessels operating</p>
-          <a class="work-view" href="projects/qisma.html">View case study →</a>
+          <p class="work-status work-status--live">In production · two vessels operating</p>
+          <div class="work-tags"><span>NestJS</span><span>PostgreSQL</span><span>Prisma</span><span>Ubuntu</span><span>Nginx</span><span>PM2</span></div>
+          <a class="work-view" href="projects/qisma.html">View case study <span aria-hidden="true">→</span></a>
         </div>
         <a class="work-visual" href="projects/qisma.html" aria-label="QISMA ERP case study">
           <img src="assets/images/qisma/qisma-dashboard.png" alt="QISMA ERP settlement dashboard" loading="lazy" data-slot="assets/images/qisma/qisma-dashboard.png">
         </a>
       </article>
 
-      <article class="work-row work-row--wide" data-reveal>
-        <p class="work-num">03</p>
+      <article class="work-row reveal">
         <div class="work-body">
+          <p class="work-num">03</p>
           <p class="work-cat">E-commerce · Automotive Parts</p>
           <h3 class="work-title">PARTO.TN</h3>
           <p class="work-desc">An automotive spare-parts storefront with vehicle-aware parts discovery — brand/model/year filtering, structured catalogue and order workflow, deployed in production.</p>
-          <p class="work-tech"><b>Live</b> — parto.tn · <b>Role</b> — Full-stack: built frontend &amp; backend</p>
-          <a class="work-view" href="projects/parto.html">View case study →</a>
+          <p class="work-status work-status--live">Live · parto.tn</p>
+          <div class="work-tags"><span>React</span><span>Vite</span><span>Node.js 22</span><span>PostgreSQL</span><span>Nginx</span><span>PM2</span></div>
+          <a class="work-view" href="projects/parto.html">View case study <span aria-hidden="true">→</span></a>
         </div>
         <a class="work-visual" href="projects/parto.html" aria-label="Parto.tn case study">
           <img src="assets/images/parto/parto-homepage.png" alt="Parto.tn storefront homepage" loading="lazy" data-slot="assets/images/parto/parto-homepage.png">
         </a>
       </article>
 
-      <article class="work-row" data-reveal>
-        <p class="work-num">04</p>
+      <article class="work-row work-row--flip reveal">
         <div class="work-body">
+          <p class="work-num">04</p>
           <p class="work-cat">Cloud Security · Compliance Engineering</p>
           <h3 class="work-title">SENTINEL + BLOCKCHAIN</h3>
           <p class="work-desc">Immutable file-integrity monitoring built on Microsoft Sentinel and Purview — Graph-driven document metadata, cryptographic proofs anchored in a Quorum permissioned blockchain.</p>
-          <p class="work-tech"><b>Stack</b> — Azure · Entra ID · Purview · Graph API · Quorum · Solidity · Python</p>
-          <a class="work-view" href="projects/sentinel.html">View case study →</a>
+          <p class="work-status work-status--delivered">Delivered · internship engineering work</p>
+          <div class="work-tags"><span>Azure</span><span>Purview</span><span>Graph API</span><span>Quorum</span><span>Solidity</span><span>Python</span></div>
+          <a class="work-view" href="projects/sentinel.html">View case study <span aria-hidden="true">→</span></a>
         </div>
         <a class="work-visual" href="projects/sentinel.html" aria-label="Sentinel and blockchain integrity case study">
           <img src="assets/images/sentinel/sentinel-architecture.png" alt="Azure architecture of the Sentinel integrity pipeline" loading="lazy" data-slot="assets/images/sentinel/sentinel-architecture.png">
         </a>
       </article>
 
-      <article class="work-row work-row--tall" data-reveal>
-        <p class="work-num">05</p>
+      <article class="work-row reveal">
         <div class="work-body">
+          <p class="work-num">05</p>
           <p class="work-cat">Security Operations · Detection Engineering</p>
           <h3 class="work-title">SOC LAB</h3>
           <p class="work-desc">A security-monitoring laboratory: endpoint telemetry with Wazuh and Sysmon, pipeline processing in Logstash, and enrichment through MISP and TheHive case workflows.</p>
-          <p class="work-tech"><b>Stack</b> — Wazuh · Sysmon · Logstash · MISP · TheHive</p>
-          <a class="work-view" href="projects/soc-lab.html">View case study →</a>
+          <p class="work-status work-status--delivered">Completed · SOC internship laboratory</p>
+          <div class="work-tags"><span>Wazuh</span><span>Sysmon</span><span>Logstash</span><span>MISP</span><span>TheHive</span></div>
+          <a class="work-view" href="projects/soc-lab.html">View case study <span aria-hidden="true">→</span></a>
         </div>
         <a class="work-visual" href="projects/soc-lab.html" aria-label="SOC lab case study">
           <img src="assets/images/soc-lab/soc-dashboard.png" alt="SOC monitoring dashboard" loading="lazy" data-slot="assets/images/soc-lab/soc-dashboard.png">
@@ -136,9 +139,9 @@
     </div>
   </section>
 
-  <!-- D — TECHNICAL CAPABILITIES -->
-  <section class="section shell" aria-labelledby="caps-title">
-    <div class="section-head">
+  <!-- CAPABILITIES -->
+  <section class="section shell" id="capabilities" aria-labelledby="caps-title">
+    <div class="section-head reveal">
       <div>
         <p class="mono-label"><span class="idx">03</span> Capabilities</p>
         <h2 id="caps-title">Technical capabilities</h2>
@@ -146,73 +149,77 @@
       <span class="mono-label" aria-hidden="true">Four disciplines</span>
     </div>
     <div class="cap-grid">
-      <div class="cap" data-reveal>
+      <div class="cap reveal">
         <p class="idx">A</p>
         <h3>Backend &amp; Application Engineering</h3>
         <ul>
-          <li>TypeScript · Node.js · NestJS</li>
-          <li>Python · REST API design</li>
-          <li>React · Next.js · Tailwind CSS</li>
-          <li>JWT · Argon2 · RBAC</li>
+          <li>TypeScript · Node.js · NestJS service design</li>
+          <li>Python · REST API architecture</li>
+          <li>React · Next.js · Tailwind CSS interfaces</li>
+          <li>JWT · Argon2 · role-based access control</li>
         </ul>
+        <div class="tag-row"><span>NestJS</span><span>TypeScript</span><span>Python</span><span>Next.js</span></div>
       </div>
-      <div class="cap" data-reveal>
+      <div class="cap reveal">
         <p class="idx">B</p>
         <h3>Data &amp; Financial Systems</h3>
         <ul>
-          <li>PostgreSQL · Prisma</li>
-          <li>Relational schema architecture</li>
+          <li>PostgreSQL schema architecture with Prisma</li>
           <li>Transactional accounting logic</li>
           <li>Decimal-exact financial arithmetic</li>
+          <li>Settlement and reconciliation engines</li>
         </ul>
+        <div class="tag-row"><span>PostgreSQL</span><span>Prisma</span><span>SQL</span><span>Decimal(15,2)</span></div>
       </div>
-      <div class="cap" data-reveal>
+      <div class="cap reveal">
         <p class="idx">C</p>
         <h3>Cloud, Infrastructure &amp; Security</h3>
         <ul>
-          <li>Microsoft Azure · Sentinel · Purview</li>
-          <li>Entra ID · Microsoft Graph API</li>
+          <li>Microsoft Azure · Sentinel · Purview · Entra ID</li>
+          <li>Microsoft Graph API integration</li>
           <li>Linux · Ubuntu · Nginx · PM2 · Docker</li>
           <li>Wazuh · MISP · TheHive · Quorum/Solidity</li>
         </ul>
+        <div class="tag-row"><span>Azure</span><span>Sentinel</span><span>Linux</span><span>Docker</span></div>
       </div>
-      <div class="cap" data-reveal>
+      <div class="cap reveal">
         <p class="idx">D</p>
         <h3>Enterprise Architecture &amp; Business Processes</h3>
         <ul>
           <li>ERP domain modelling</li>
           <li>Multi-company / multi-tenant isolation</li>
           <li>Settlement &amp; reconciliation rules</li>
-          <li>Production deployment</li>
+          <li>Production deployment ownership</li>
         </ul>
+        <div class="tag-row"><span>ERP</span><span>Multi-tenant</span><span>RBAC</span><span>Auditability</span></div>
       </div>
     </div>
   </section>
 
   <hr class="rule shell" aria-hidden="true">
 
-  <!-- E — ABOUT PREVIEW -->
+  <!-- ABOUT PREVIEW -->
   <section class="section shell" aria-labelledby="about-preview-title">
     <div class="split">
-      <div data-reveal>
+      <div class="reveal">
         <p class="mono-label"><span class="idx">04</span> About</p>
         <h2 id="about-preview-title">An engineer who reads the business before the code.</h2>
         <p class="lede">Computer Science &amp; Cybersecurity Engineer (BAC+5). I design enterprise platforms where accounting logic, data integrity, authorization and deployment are first-class concerns — not afterthoughts.</p>
         <a class="btn btn--ghost" href="about.html">Read the full profile</a>
       </div>
-      <div class="portrait-slot" data-reveal>
+      <div class="portrait-slot reveal">
         <img src="assets/images/profile/malek-mrad.png" alt="Portrait of Malek Mrad" loading="lazy" data-slot="assets/images/profile/malek-mrad.png">
       </div>
     </div>
   </section>
 
-  <!-- F — CONTACT -->
+  <!-- CONTACT -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="section shell">
-      <p class="mono-label"><span class="idx">05</span> Contact</p>
-      <h2 id="contact-title">Let's talk about <em>hard problems.</em></h2>
-      <p class="lede">Whether it's a financial platform, an ERP domain or a detection pipeline — I'm interested in systems that have to be right.</p>
-      <div class="contact-links">
+      <p class="mono-label reveal"><span class="idx">05</span> Contact</p>
+      <h2 id="contact-title" class="reveal">Let's talk about <em>hard problems.</em></h2>
+      <p class="lede reveal">Whether it's a financial platform, an ERP domain or a detection pipeline — I'm interested in systems that have to be right.</p>
+      <div class="contact-links reveal">
         <a class="btn btn--solid" href="mailto:malekmrrad@gmail.com">Email ↗</a>
         <a class="btn btn--ghost" href="https://linkedin.com/in/malekmrad" rel="me noopener">LinkedIn ↗</a>
         <a class="btn btn--ghost" href="https://github.com/malekmrad" rel="me noopener">GitHub ↗</a>

@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-root="">
@@ -24,28 +24,26 @@
   <section class="hero shell" aria-labelledby="about-title">
     <div class="grid">
       <div class="hero-kicker">
-        <p class="mono-label"><span class="idx">01</span> About</p>
-        <h1 id="about-title">I design systems where <em>being right</em> is the requirement.</h1>
-        <p class="lede">I'm Malek Mrad, a Computer Science and Cybersecurity Engineer. My work sits at the intersection of enterprise software, financial systems, backend architecture and cloud security — domains where data integrity, authorization and production discipline are non-negotiable.</p>
-        <div class="hero-actions">
+        <p class="status-pill" data-hero style="--d:0ms"><span class="status-dot" aria-hidden="true"></span>ZAB degree comparability verified · Open to EU roles</p>
+        <h1 id="about-title" data-hero style="--d:80ms">I design systems where <em>being right</em> is the requirement.</h1>
+        <p class="lede" data-hero style="--d:160ms">I'm Malek Mrad, a Computer Science and Cybersecurity Engineer. My work sits at the intersection of enterprise software, financial systems, backend architecture and cloud security — domains where data integrity, authorization and production discipline are non-negotiable.</p>
+        <div class="hero-actions" data-hero style="--d:240ms">
           <a class="btn btn--solid" href="index.html#work">See the work</a>
           <a class="btn btn--ghost" href="assets/docs/cv-malek-mrad.pdf" download>Download CV</a>
         </div>
       </div>
-      <div class="hero-meta portrait-slot" style="grid-column:9/13;border:0;padding:0;background:none">
+      <div class="portrait-slot" data-hero style="--d:320ms">
         <img src="assets/images/profile/malek-mrad.png" alt="Portrait of Malek Mrad" loading="lazy" data-slot="assets/images/profile/malek-mrad.png">
       </div>
     </div>
   </section>
 
-  <hr class="rule shell" aria-hidden="true">
-
   <section class="section shell" aria-labelledby="edu-title">
-    <div class="case-cols">
-      <div>
+    <div class="about-cols">
+      <div class="reveal">
         <p class="mono-label"><span class="idx">02</span> Education</p>
-        <h2 id="edu-title" style="font-size:var(--step-2)">National Engineering Degree — Computer Science &amp; Cybersecurity Engineering</h2>
-        <p class="note">EPI Sousse, Tunisia · Graduation 2025.</p>
+        <h2 id="edu-title">National Engineering Degree — Computer Science &amp; Cybersecurity Engineering</h2>
+        <p class="lede">EPI Sousse, Tunisia · Graduation 2025.</p>
 
         <p class="mono-label" style="margin-top:2.5rem"><span class="idx">03</span> Professional experience</p>
         <div class="timeline">
@@ -62,12 +60,12 @@
           <div class="tl-item">
             <p class="mono-label">DIGITIN — Monastir · Oct 2022 – Dec 2023</p>
             <h3>System Administrator (part-time)</h3>
-            <p>Administered and secured a distributed Linux server environment supporting real-time industrial data collection and processing. Implemented secure remote access to edge servers over SSH on a private network with enforced authentication and access controls; collected and analysed system and network logs to troubleshoot connectivity, service failures and abnormal behaviour; supported secure, low-latency data transmission between edge devices and central servers over Kafka; and automated Linux provisioning and configuration with Bash scripts to reduce configuration drift.</p>
+            <p>Part-time role administering a distributed Linux estate for real-time industrial data collection. Secure SSH access to edge servers over a private network, log analysis to trace connectivity and service faults, Kafka transport between edge devices and central servers, and Bash automation of server provisioning.</p>
           </div>
         </div>
       </div>
 
-      <aside class="case-aside">
+      <aside class="case-aside reveal">
         <h3>Technical skills</h3>
         <ul>
           <li>Backend — TypeScript · Node.js · NestJS · Python · REST</li>
@@ -86,28 +84,26 @@
   </section>
 
   <section class="section shell" aria-labelledby="lang-title">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div>
         <p class="mono-label"><span class="idx">04</span> Languages</p>
         <h2 id="lang-title">Languages</h2>
       </div>
-      <span class="mono-label">Editable — confirm levels</span>
     </div>
-    <div class="lang-grid">
+    <div class="lang-grid reveal">
       <div class="lang"><strong>Arabic</strong><span>Native</span></div>
       <div class="lang"><strong>French</strong><span>B2 — Advanced</span></div>
       <div class="lang"><strong>English</strong><span>C1 — Advanced</span></div>
       <div class="lang"><strong>German</strong><span>B1 — Intermediate</span></div>
     </div>
-    <p class="todo-note">Proficiency levels confirmed.</p>
   </section>
 
-  <section class="contact" aria-labelledby="contact-title">
+  <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="section shell">
-      <p class="mono-label"><span class="idx">05</span> Contact</p>
-      <h2 id="contact-title">Let's talk about <em>hard problems.</em></h2>
-      <p class="lede">Email, LinkedIn, GitHub and CV — all current channels in one place.</p>
-      <div class="contact-links">
+      <p class="mono-label reveal"><span class="idx">05</span> Contact</p>
+      <h2 id="contact-title" class="reveal">Let's talk about <em>hard problems.</em></h2>
+      <p class="lede reveal">Email, LinkedIn, GitHub and CV — all current channels in one place.</p>
+      <div class="contact-links reveal">
         <a class="btn btn--solid" href="mailto:malekmrrad@gmail.com">Email ↗</a>
         <a class="btn btn--ghost" href="https://linkedin.com/in/malekmrad" rel="me noopener">LinkedIn ↗</a>
         <a class="btn btn--ghost" href="https://github.com/malekmrad" rel="me noopener">GitHub ↗</a>

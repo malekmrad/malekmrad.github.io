@@ -1,4 +1,5 @@
-/* Portfolio runtime: navigation, image-slot resolution, lightbox, reveal. */
+/* Portfolio runtime — nav, scroll progress, hero stagger, spotlight cards,
+   screenshot slots, lightbox. Vanilla JS only. */
 (function () {
   "use strict";
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,42 +22,52 @@
     });
   }
 
-  /* ---- header state ---- */
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+  /* ---- scroll progress bar ---- */
+  var bar = document.querySelector(".scroll-progress");
+  if (bar) {
+    var updateBar = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    };
+    updateBar();
+    window.addEventListener("scroll", updateBar, { passive: true });
+    window.addEventListener("resize", updateBar);
   }
 
   /* ---- footer year ---- */
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ---- reveal on scroll ---- */
-  var revealables = document.querySelectorAll("[data-reveal]");
+  /* ---- scroll reveal (project cards, capability cards, section heads) ---- */
+  var revealables = document.querySelectorAll("[data-reveal], .reveal");
   if (revealables.length && "IntersectionObserver" in window && !reduced) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("in-view"); io.unobserve(entry.target); }
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.12 });
     revealables.forEach(function (el) { io.observe(el); });
   } else {
-    revealables.forEach(function (el) { el.classList.add("in-view"); });
+    revealables.forEach(function (el) { el.classList.add("in-view"); el.classList.add("visible"); });
   }
 
-  /* ---- screenshot slots ----
-     Every .shot declares data-src. If the referenced file exists, the
-     placeholder is replaced by a lazy-loaded <img> and the slot becomes a
-     lightbox trigger. Missing files simply keep their designed placeholder,
-     so adding a screenshot later is a pure file-drop. */
-  var galleries = [];
-  function galleryOf(fig) {
-    var root = fig.closest("[data-gallery-root]");
-    if (root && galleries.indexOf(root) === -1) galleries.push(root);
-    return root;
+  /* ---- spotlight mouse-follow sheen on cards ---- */
+  if (!reduced && window.matchMedia && window.matchMedia("(hover:hover)").matches) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target.closest(".work-row, .cap, .hero-meta, .case-facts, .arch-notes");
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", ((e.clientX - r.left) / r.width * 100).toFixed(2) + "%");
+      card.style.setProperty("--mouse-y", ((e.clientY - r.top) / r.height * 100).toFixed(2) + "%");
+    }, { passive: true });
   }
+
+  /* ---- screenshot slots ---- */
   function activate(fig, img) {
     var frame = fig.querySelector(".shot__frame");
     var hit = fig.querySelector(".shot__hit");
@@ -73,7 +84,6 @@
     if (hit) { hit.setAttribute("tabindex", "0"); hit.setAttribute("aria-disabled", "false"); }
   }
   document.querySelectorAll(".shot[data-src]").forEach(function (fig) {
-    galleryOf(fig);
     var probe = new Image();
     probe.onload = function () { activate(fig, probe); };
     probe.src = fig.getAttribute("data-src");
@@ -89,14 +99,10 @@
     var hit = current[index];
     var fig = hit.closest(".shot");
     var img = fig.querySelector(".shot__img");
-    var caption = fig.getAttribute("data-caption") || "";
     box.querySelector("img").src = img.currentSrc || img.src;
     box.querySelector("img").alt = img.alt;
-    box.querySelector(".lb-caption").textContent = caption;
+    box.querySelector(".lb-caption").textContent = fig.getAttribute("data-caption") || "";
     box.querySelector(".lb-count").textContent = (index + 1) + " / " + current.length;
-    var cap = box.querySelector(".lb-caption");
-    var slot = fig.querySelector(".shot__file");
-    if (slot && cap) cap.setAttribute("data-file", slot.textContent);
   }
   function move(delta) {
     if (!current.length) return;
@@ -105,13 +111,11 @@
   }
   function close() {
     if (!box) return;
+    var last = current[index];
     box.classList.remove("is-open");
     document.body.classList.remove("nav-locked");
-    var last = current[index];
-    box.addEventListener("transitionend", function te() {
-      box.remove(); box = null; last.removeEventListener ? null : null;
-      if (last) try { last.focus(); } catch (e) {}
-    }, { once: true });
+    box.addEventListener("transitionend", function () { box.remove(); box = null; });
+    if (last) try { last.focus(); } catch (e) {}
   }
   function open(fig) {
     var root = fig.closest("[data-gallery-root]") || document;
