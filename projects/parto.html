@@ -34,7 +34,7 @@
           <dt>Website</dt><dd><a href="https://parto.tn/" rel="noopener">parto.tn ↗</a></dd>
           <dt>Domain</dt><dd>Automotive parts e-commerce</dd>
           <dt>Locale</dt><dd>French storefront</dd>
-          <dt>Role</dt><dd><span class="todo">TODO: contribution scope</span></dd>
+          <dt>Role</dt><dd>Full-stack — built frontend &amp; backend</dd>
           <dt>Status</dt><dd>Live in production</dd>
         </dl>
       </aside>
@@ -55,8 +55,12 @@
         <h2><span class="no">01</span>Business context</h2>
         <p>Parto.tn serves Tunisian vehicle owners and workshops looking for spare parts across constructors such as Mercedes-Benz and other automotive brands. The storefront is operated with phone and WhatsApp support for order confirmation.</p>
 
-        <h2><span class="no">02</span>What the storefront does</h2>
-        <p>The following functionality is documented from the live website as verified behaviour — nothing below is assumed:</p>
+        <h2><span class="no">02</span>The problem being solved</h2>
+        <p>Spare-parts buyers rarely know a part's exact reference for their specific vehicle. The storefront resolves that by making the vehicle the entry point into the catalogue — constructor, model and year — backed by a structured parts database with references, pricing and availability, and an order workflow confirmed by the team over phone or WhatsApp.</p>
+
+        <h2><span class="no">03</span>Role &amp; responsibilities</h2>
+        <p>I built the platform end to end — frontend and backend. My responsibilities cover the React storefront built with Vite, the Node.js backend services, the PostgreSQL database, and the production deployment behind Nginx and PM2 with domain and HTTPS configuration.</p>
+        <h2><span class="no">04</span>Storefront capabilities</h2>
         <div class="feature-block" style="border-top:0;padding-top:0">
           <ul>
             <li>Online storefront with a French-language interface.</li>
@@ -69,16 +73,20 @@
           </ul>
         </div>
 
-        <h2><span class="no">03</span>What is intentionally not documented</h2>
-        <p class="note">Admin tooling, backend architecture, database design and deployment specifics are not visible from the public site. Until you confirm your exact contribution and the technical implementation, those sections remain marked:</p>
-        <ul>
-          <li><span class="todo">TODO: my responsibilities vs. other contributors</span></li>
-          <li><span class="todo">TODO: admin interface details</span></li>
-          <li><span class="todo">TODO: backend &amp; database architecture</span></li>
-          <li><span class="todo">TODO: deployment environment</span></li>
-        </ul>
+        <h2><span class="no">05</span>Technical implementation</h2>
+        <p>Confirmed production stack, as deployed on the hosting server:</p>
+        <div class="arch-notes">
+          <h3>Production stack</h3>
+          <ul>
+            <li>Frontend — React, built with Vite, served from <span class="mono">/var/www/parto/frontend/dist</span>.</li>
+            <li>Backend — Node.js 22.22.2 runtime, <span class="mono">server.js</span> entry point, application code under <span class="mono">/var/www/parto/backend</span>.</li>
+            <li>Database — PostgreSQL, database <span class="mono">auto_parts_shop</span>.</li>
+            <li>Process management — PM2, process <span class="mono">parto-backend</span>.</li>
+            <li>Reverse proxy — Nginx terminating the production domain <span class="mono">https://parto.tn</span>.</li>
+          </ul>
+        </div>
 
-        <h2><span class="no">04</span>Screenshot gallery</h2>
+        <h2><span class="no">06</span>Screenshot gallery</h2>
         <p class="note">Screenshots are added by placing the named file in <span class="mono">assets/images/parto/</span>. Captures should come from the live site.</p>
 
         <div class="gallery-grid">
@@ -112,15 +120,23 @@
           </figure>
         </div>
 
-        <h2><span class="no">05</span>Visit the storefront</h2>
+        <h2><span class="no">07</span>Visit the storefront</h2>
         <p>The project is live: <a href="https://parto.tn/" rel="noopener">parto.tn</a>. Screenshots above are captured from the production storefront.</p>
 
         <h2><span class="no">06</span>Outcome &amp; status</h2>
-        <p><span class="todo">TODO: business outcomes and personal contribution scope pending confirmation.</span></p>
+        <p>Live in production at <a href="https://parto.tn/" rel="noopener">parto.tn</a>. Built and operated end to end by me — React/Vite storefront, Node.js backend over PostgreSQL, deployed on Linux with Nginx reverse proxy and PM2 process management.</p>
 
       </div>
 
       <aside class="case-aside">
+        <h3>Technologies</h3>
+        <ul>
+          <li>React · Vite</li>
+          <li>Node.js 22 · server.js</li>
+          <li>PostgreSQL — auto_parts_shop</li>
+          <li>Nginx · PM2 (parto-backend)</li>
+          <li>Production — parto.tn</li>
+        </ul>
         <h3>External link</h3>
         <ul><li><a href="https://parto.tn/" rel="noopener">parto.tn ↗</a></li></ul>
         <h3>Verified storefront capabilities</h3>
@@ -130,6 +146,8 @@
           <li>Product pages · cart · orders</li>
           <li>Order confirmation by phone / WhatsApp</li>
         </ul>
+        <h3>Role &amp; contribution</h3>
+        <ul><li>Built end to end — frontend &amp; backend</li></ul>
         <h3>Case navigation</h3>
         <ul>
           <li><a href="qisma.html">Previous case — QISMA ERP</a></li>

@@ -36,7 +36,7 @@
           <dt>SIEM</dt><dd>Microsoft Sentinel · Rsyslog · CEF</dd>
           <dt>Blockchain</dt><dd>Quorum · Solidity · Web3.py</dd>
           <dt>Language</dt><dd>Python</dd>
-          <dt>Status</dt><dd><span class="todo">TODO: project status</span></dd>
+          <dt>Status</dt><dd>Delivered as internship work — hybrid integrity pipeline</dd>
         </dl>
       </aside>
     </div>
@@ -146,7 +146,7 @@
         <p><b>Classification as the selection signal.</b> Purview labels decided what to watch, tying monitoring scope to the organization's own sensitivity model.</p>
 
         <h2><span class="no">08</span>Outcome &amp; status</h2>
-        <p><span class="todo">TODO: internship deliverable outcome pending confirmation.</span></p>
+        <p>Delivered as internship work. The distinguishing piece is the integrity pipeline itself: a hybrid design that anchors cryptographic proofs for both locally sourced files and Microsoft 365 documents — scoped by Purview sensitivity labels — on a permissioned Quorum ledger, with verification events alerting in Microsoft Sentinel through CEF. As far as public commercial offerings go, this combination is genuinely rare: the constituent pieces exist separately (vendors anchoring SharePoint file hashes on blockchain without SIEM alerting; blockchain-backed immutable log archiving beside Sentinel; and Microsoft's native Purview-to-Sentinel log streaming, which relies on centrally managed audit logs rather than an independent ledger), but no publicly documented product or vendor solution unifies all four layers — document monitoring, label-scoped hashing, permissioned-ledger proof anchoring and real-time SIEM alerting — into one active monitoring workflow. Private internal builds may exist unpublished; I claim distinctiveness on the public record, not absolute uniqueness.</p>
 
       </div>
 

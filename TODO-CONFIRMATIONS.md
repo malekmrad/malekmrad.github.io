@@ -1,14 +1,9 @@
-# Pending your confirmation
+# Pending items
 
-Items the site deliberately does not invent. Each is visibly marked in-page with an orange `TODO` chip.
+All previously pending confirmations are resolved. All canonical screenshot slots, the CV, the portrait and the ZAB statement are supplied; the ZAB PDF was renamed to `assets/docs/zab-statement-of-comparability.pdf` so its reference number is not broadcast through the repository or page markup.
 
-1. **Email address** — all Email buttons use a mailto placeholder.
-2. **CV PDF** — place `assets/docs/cv-malek-mrad.pdf`; buttons are wired to that exact path.
-3. **Project outcome/status metrics** for ORBIT, QISMA, Sentinel, SOC lab (deployment status, adoption, measurable outcomes).
-4. **Parto.tn contribution scope** — my responsibilities vs. other contributors, admin/backend/database/deployment details. Only publicly verifiable storefront features are documented so far.
-5. **Availability status** in the homepage fact sheet.
-6. **DIGITIN role** — one-line verified description for the About timeline.
-7. **Language proficiency labels** — confirm Arabic/French/English/German levels as published.
-8. **ZAB Statement of Comparability** — publish reference info only if explicitly approved (no reference numbers included anywhere).
-9. **LinkedIn handle** — site uses `linkedin.com/in/malekmrad` per your brief; your GitHub profile links `in/malekmrr`. Confirm which is canonical.
-10. **Parto admin screenshot** — include only if you are authorized to display it.
+Optional polish items, at your discretion:
+
+1. **Sentinel supporting captures** — the folder also contains additional working captures (architecture drafts, Purview/blockchain data-flow diagrams, FortiGate-to-Azure flow, automation flow). They are unused by the page today. I can add a second gallery group titled "Design & data-flow artifacts" to the Sentinel case study if you want them shown — tell me which to include.
+2. **Sentinel uniqueness wording** — now states public-record distinctiveness (pieces exist separately; no documented product unifies the four layers), rather than claiming absolute uniqueness.
+3. **Parto admin screenshot** — `parto-admin.png` is present and wired into the gallery; confirm you are authorized to display the administration interface publicly.
